@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit & Stationery Mart</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">E-Mart</div>
+        
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for products (e.g. Apple, Pen)..." onkeyup="renderProducts()">
+        </div>
+
+        <div class="nav-links">
+            <a onclick="filterProducts('all')">All</a>
+            <a onclick="filterProducts('fruit')">Fruits</a>
+            <a onclick="filterProducts('stationery')">Stationery</a>
+            <a onclick="openTrackModal()" style="color: #4caf50;">Track Order</a>
+            <a href="/dashboard" style="color: #ff9f00;">Admin Dashboard</a>
+        </div>
+        <div class="cart-icon">Cart (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <div class="container">
+        <!-- Products Area -->
+        <div class="products-section">
+            <h2 class="section-title" id="category-title">All Products</h2>
+            <div class="product-grid" id="product-grid"></div>
+        </div>
+
+        <!-- Cart Area -->
+        <div class="cart-section">
+            <h2 class="section-title">Your Cart</h2>
+            <div id="cart-items-container">
+                <p style="color: #777;">Your cart is empty.</p>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">₹0</span>
+            </div>
+            <form class="checkout-form" id="checkout-form" onsubmit="handleCheckout(event)">
+                <input type="text" id="customer-name" placeholder="Full Name" required>
+                <input type="email" id="customer-email" placeholder="Email Address" required>
+                <textarea id="customer-address" placeholder="Shipping Address and contact number" required rows="2" style="padding: 10px; border: 1px solid #ccc; border-radius: 2px; outline: none; font-family: inherit; resize: vertical;"></textarea>
+                <button type="submit" class="btn-checkout">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal-overlay" id="message-modal">
+        <div class="modal-box">
+            <h3 id="modal-title">Notification</h3>
+            <p id="modal-text">Message</p>
+            <button class="btn-close" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- NEW: Confirm Action Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-box">
+            <h3 id="confirm-title">Confirm Action</h3>
+            <p id="confirm-text">Are you sure?</p>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                <button class="btn-checkout" id="btn-confirm-yes" style="margin-top: 0;">Yes, Cancel It</button>
+                <button class="btn-close" style="margin-top: 0;" onclick="closeConfirmModal()">No, Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div class="modal-overlay" id="track-modal">
+        <div class="modal-box track-box">
+            <h3>Track or Cancel Order</h3>
+            <form id="track-form" onsubmit="handleTrackOrder(event)">
+                <input type="number" id="track-order-id" placeholder="Enter your Order ID" required>
+                <button type="submit" class="btn-checkout">Find Order</button>
+            </form>
+            <div id="track-result" style="margin-top: 15px; text-align: left; display: none;"></div>
+            <button class="btn-close" onclick="closeTrackModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

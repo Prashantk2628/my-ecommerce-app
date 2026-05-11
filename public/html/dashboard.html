@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - E-Mart</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">E-Mart | Admin Dashboard</div>
+        <div class="nav-links">
+            <a href="/">Back to Store</a>
+        </div>
+    </header>
+
+    <div class="container dashboard-container">
+        <h2>Recent Orders</h2>
+        
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Items Purchased</th>
+                    <th>Total Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="orders-tbody">
+                <tr><td colspan="7" style="text-align: center;">Loading orders...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Alert Modal for Success/Error Messages -->
+    <div class="modal-overlay" id="message-modal">
+        <div class="modal-box">
+            <h3 id="modal-title">Notification</h3>
+            <p id="modal-text">Message</p>
+            <button class="btn-close" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- NEW: Beautiful Confirmation Popup Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-box">
+            <h3 id="confirm-title" style="color: #e74c3c;">Confirm Action</h3>
+            <p id="confirm-text">Are you sure?</p>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+                <!-- Red Yes Button -->
+                <button class="btn-checkout" id="btn-confirm-yes" style="margin-top: 0; background-color: #e74c3c;">Yes, Cancel Order</button>
+                <!-- Grey/Blue No Button -->
+                <button class="btn-close" style="margin-top: 0; background-color: #7f8c8d;" onclick="closeConfirmModal()">No, Keep it</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
